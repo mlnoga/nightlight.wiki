@@ -1,4 +1,4 @@
-Phases and steps highly similar to [RGB combination](../RGB-combination/). Key differences:
+Phases and steps highly similar to [RGB combination](RGB-combination/). Key differences:
 
 * Need four input files: L, R, G, B
 * Luminance always used as the refrence frame
