@@ -1,10 +1,8 @@
-# Stacking
-
 Stacking operates on a set of input files to produce a monochrome output stack for a single color channel. If there is enough main memory, it uses one large batch. Otherwise, the list of input files is split into random batches of the largest size that will fit into memory. Use `-stMemory 8000` to e.g. assign 8000 MiB of memory for stacking. 
 
 The pipeline for stacking has four main phases: 1. preprocessing, 2. reference frame selection, 3. postprocessing and 4. stacking. 
 
-## 1. Preprocessing
+# 1. Preprocessing
 
 Preprocessing operates on a batch of files in parallel. It encompasses:
 
@@ -19,11 +17,11 @@ Preprocessing operates on a batch of files in parallel. It encompasses:
   - Background extraction. Set the desired grid spacing in pixels via `-backGrid 128`. Detected stars are automatically masked out. You can save the generated masks for inspection by providing a filename pattern like `-back back%04d.fits`.  
   - You can optionally store the results of Preprocessing by providing a filename pattern like `-pre pre%04d.fits`, which will save to pre0000.fits, pre0001.fits and so on. 
 
-## 2. Reference frame selection
+# 2. Reference frame selection
 
 This is a global step. Nightlight picks the frame with the highest quotient of number of stars divided by  average half-full radius (HFR).
 
-## 3. Post-processing
+# 3. Post-processing
 
 Post-processing again works on batches of files in parallel. 
 
@@ -32,7 +30,7 @@ Post-processing again works on batches of files in parallel.
   - Image projection to the reference frame. This uses the equation from alignment to project all pixels with bilinear interpolation
   - Results can again be stored to disk with a filename patter like `-post post%04d.fits`
 
-## 4. Stacking
+# 4. Stacking
 
   - Choice of algorithm
   - Choice of weights. 
