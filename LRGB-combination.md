@@ -1,4 +1,6 @@
-Phases and steps highly similar to [RGB combination](RGB-combination/). Key differences:
+Invocation: `nightlight -out lrgb.fits lrgb lum.fits red.fits green.fits blue.fits` with appropriate filenames for your channels and desired output.
+
+Phases and steps almost identical to [RGB combination](RGB-combination/). Key differences:
 
 * Need four input files: L, R, G, B
 * Luminance always used as the refrence frame
