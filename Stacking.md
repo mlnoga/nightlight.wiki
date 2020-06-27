@@ -11,11 +11,11 @@ Preprocessing operates on a batch of files in parallel. It encompasses:
   - Load file. Currently limited to FITS image format
   - Subtract master dark if given via `-dark filename.fits`
   - Divide by master flat if given via `-flat filename.fits`
-  - Extract a single color channel, if this is a color filter array (CFA) File from a one-shot color (OSC) camera. Via `-cfa RGGB -debayer R`, using the color filter array value for your camera and the desired channel to extract
+  - Extract a single color channel, if this is a color filter array (CFA) file from a one-shot color (OSC) camera. Via `-cfa RGGB -debayer R`, using the color filter array value for your camera and the desired channel to extract
   - Cosmetic correction of bad pixels which are more than N standard deviations, also called sigmas, away from the local median. Via `-bpSigLow 3.0 -bpSigHigh 5.0`. Pick the values which work for your camera.
   - Optional NxN binning, via `-binning 2` for 2x2 and so on.
   - Histogram peak location and scale detection (for normalization later). Location and scale estimation methods can be selected via `-lsEst N`, where 0=mean/stddev, 1=median/MAD, 2=IKSS, 3=iterative sigma-clipped sampled median and sampled Qn (standard)
-  - Star detection and half-flux radius calculation (for image alignment later). You can parametrize the threshold pixel value for detecting stars via `-starSig 10.0`, providing the desired number of sigmas. Bad pixels can be filtered out here via `-starBpSig 5.0` vs. the local median, this is fast even if you choose not to run global cosmetic correction. Finally, you can set the radius of stars to consider with `-starRadius 16` giving the desired radius in pixels. 
+  - Star detection and half-flux radius calculation (for image alignment later). You can parametrize the threshold pixel value for detecting stars via `-starSig 10.0`, providing the desired number of sigmas. Bad pixels can be filtered out here via `-starBpSig 5.0` vs. the local median, this is fast even if you choose not to run global cosmetic correction. Finally, you can set the radius of stars to consider with `-starRadius 16` giving the desired radius in pixels. You can save the star detection masks with a filename pattern like `-stars stars%04d.fits`.
   - Background extraction. Set the desired grid spacing in pixels via `-backGrid 128`. Detected stars are automatically masked out. You can save the generated masks for inspection by providing a filename pattern like `-back back%04d.fits`.  
   - You can optionally store the results of Preprocessing by providing a filename pattern like `-pre pre%04d.fits`, which will save to pre0000.fits, pre0001.fits and so on. 
 
