@@ -1,8 +1,10 @@
+Invocation: `nightlight -out rgb.fits rgb red.fits green.fits blue.fits` with appropriate filenames for your channels and desired output.
+
 The pipeline for RGB combination has four main phases: 1. preprocessing, 2. reference channel selection, 3. channel combination, 3. color postprocessing
 
 # 1. Preprocessing
 
-Generally the same as for [stacking](../Stacking/). Useful steps include:
+Generally the same as for [stacking](Stacking/). Useful steps include:
 
 * Histogram peak scale and location detection. Good for color calibration of the black point
 * Star detection. Good for color calibration of the white point
@@ -16,7 +18,7 @@ Not so useful steps, which are off by default, include:
 
 # 2. Reference channel selection
 
-Same criteria as for [stacking](../Stacking/): many stars, small star size as measured with half-flux radius (HFR).
+Same criteria as for [stacking](Stacking/): many stars, small star size as measured with half-flux radius (HFR).
 
 # 3. Channel combination
 
