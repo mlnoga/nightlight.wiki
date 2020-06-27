@@ -1,4 +1,6 @@
-Stacking operates on a set of input files to produce a monochrome output stack for a single color channel. If there is enough main memory, it uses one large batch. Otherwise, the list of input files is split into random batches of the largest size that will fit into memory. Use `-stMemory 8000` to e.g. assign 8000 MiB of memory for stacking. 
+Stacking operates on a set of input files to produce a monochrome output stack in linear light. Basic invocation is `nightlight -out channel.fits stack subexposures*.fits`, with suitable naming for the subexposures from your camera, and the desired output filename.
+
+If there is enough main memory, nightlight processes all frames in one large batch. Otherwise, the list of input files is split into random batches of the largest size that will fit into memory. Use `-stMemory 8000` to e.g. assign 8000 MiB of memory for stacking. 
 
 The pipeline for stacking has four main phases: 1. preprocessing, 2. reference frame selection, 3. postprocessing and 4. stacking. 
 
