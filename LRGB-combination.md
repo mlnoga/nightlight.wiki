@@ -1,4 +1,4 @@
-Invocation: `nightlight -out lrgb.fits lrgb lum.fits red.fits green.fits blue.fits` with appropriate filenames for your channels and desired output.
+Invocation: `nightlight -out lrgb.fits lrgb lum.fits red.fits green.fits blue.fits` with appropriate filenames for your channels and desired output. You can do HaRGB by providing a H-alpha file as the first argument instead of a luminance file.
 
 Phases and steps almost identical to [RGB combination](RGB-combination/). Key differences:
 
