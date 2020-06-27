@@ -1,4 +1,4 @@
-Invocation: `nightlight -out rgb.fits rgb red.fits green.fits blue.fits` with appropriate filenames for your channels and desired output.
+Invocation: `nightlight -out rgb.fits rgb red.fits green.fits blue.fits` with appropriate filenames for your channels and desired output. You can do arbitrary combinations of channels, e.g. `nightlight -out S2HaO3.fits rgb S2.fits Ha.fits O3.fits` will put the narrowband S2 data into the red channel, Ha into the green one and O3 into the blue one. You can also pass the same file twice, e.g. to create HaO3O3 bicolor images.
 
 The pipeline for RGB combination has four main phases: 1. preprocessing, 2. reference channel selection, 3. channel combination, 3. color postprocessing
 
