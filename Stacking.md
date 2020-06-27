@@ -11,7 +11,7 @@ Preprocessing operates on a batch of files in parallel. It encompasses:
   - Load file. Currently limited to FITS image format
   - Subtract master dark if given via `-dark filename.fits`
   - Divide by master flat if given via `-flat filename.fits`
-  - Extract a single color channel, if this is a color filter array (CFA) file from a one-shot color (OSC) camera. Via `-cfa RGGB -debayer R`, using the color filter array value for your camera and the desired channel to extract
+  - Extract a single color channel, if this is a color filter array (CFA) file from a one-shot color (OSC) camera. Via `-cfa RGGB -debayer R`, using the color filter array value for your camera and the desired channel to extract. If you don't know the right CFA value, try all four options RGGB, GRBG, GBRG and BGGR until you find the right one. Wrong choices tend to produce identical histograms for two color channels, or wildly unrealistic colors. 
   - Cosmetic correction of bad pixels which are more than N standard deviations, also called sigmas, away from the local median. Via `-bpSigLow 3.0 -bpSigHigh 5.0`. Pick the values which work for your camera.
   - Optional NxN binning, via `-binning 2` for 2x2 and so on.
   - Histogram peak location and scale detection (for normalization later). Location and scale estimation methods can be selected via `-lsEst N`, where 0=mean/stddev, 1=median/MAD, 2=IKSS, 3=iterative sigma-clipped sampled median and sampled Qn (standard)
