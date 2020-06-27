@@ -29,11 +29,12 @@ Same criteria as for [stacking](Stacking/): many stars, small star size as measu
 
 * Black and white point are adjusted iteratively based on sky background peak in histogram, and average color of detected stars
 * Color saturation ...
-* Selective color rotation. For Hubble palette
-* Selective color saturation. To suppress yellow
-* Auto curves
-* Gamma
-* Post-peak gamma
-* Second black and white point adjustment
-* Final black point clipping
-* 
+* Selective color rotation. E.g. for Hubble palette, turning green to gold
+* Selective color saturation. E.g. to suppress purple halos.
+* Selective chroma noise reduction (SCNR). E.g. to suppress surplus green tints in the Hubble palette.
+* Auto curves. Pick where the histogram peak should be, and how wide it should be. 
+* Gamma. 1.0 does nothing, higher values boost dark areas, lower values darken them. Typical useful values can be 2.0-4.0.
+* Post-peak gamma. Like gamma, but acts only on values one or a few standard deviations behind the histogram peak. This avoids scaling background noise. 
+* Second black and white point adjustment. Just in case manual color adjustments would result in odd star or background colors
+* Final black point clipping. 
+
